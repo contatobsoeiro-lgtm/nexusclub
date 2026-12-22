@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Club · Central da Comunidade</title>
+<meta name="claude:search" content="Central da comunidade Nexus Club, do nutricionista Rafael Albergaria. Página para celular no estilo área de membros: foto de capa, desafio em destaque, vitrine de materiais em PDF com a capa de cada um, avisos da equipe e agenda de desafios, encontros e mentorias. Hub de comunidade, área do paciente, biblioteca de e-books.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plano: área de membros. Topo escuro com foto, vitrine de capas, listas enxutas. Lilás só como acento. Sem emoji. */
+:root{
+  --creme:#F5EFE6; --tinta:#1C1A21; --tinta-2:#26232D; --lilas:#8C6FD6; --lilas-forte:#6D50B8; --lilas-medio:#C9B8F0; --lilas-claro:#EFE9FB;
+  --branco:#FFFFFF; --cinza:#6B6672; --linha:#E4DCCF;
+  --fonte:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--tinta);font-family:var(--fonte);font-size:16px;line-height:1.5}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:var(--lilas-forte)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--lilas);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:28px 0 6px;scroll-margin-top:56px}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cab h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.cab span{font-size:13.5px;color:var(--cinza);white-space:nowrap}
+.selo{flex:none;width:8px;height:8px;border-radius:50%;display:inline-block}
+.selo.desafio{background:var(--lilas)}
+.selo.encontro{background:var(--tinta)}
+.selo.mentoria{background:var(--branco);border:2px solid var(--lilas-forte)}
+.selo.aviso{background:#B9B1A4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.capa{position:relative;background:var(--tinta);color:var(--branco);min-height:270px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.capa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,33,.62) 0%,rgba(28,26,33,.12) 26%,rgba(28,26,33,.4) 56%,rgba(28,26,33,.95) 100%)}
+.capa .wrap{position:relative;z-index:1;width:100%}
+.barra-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;font-size:13px}
+.barra-topo img{width:34px;height:auto}
+.barra-topo span{color:#E6E0EE}
+.capa-txt{padding-bottom:22px}
+.capa-txt small{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lilas-medio)}
+.capa-txt h1{text-shadow:0 2px 14px rgba(0,0,0,.55);font-size:clamp(34px,10vw,48px);font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.capa-txt p{color:#E6E0EE;max-width:34ch}
+.menu{position:sticky;top:0;z-index:5;background:var(--tinta);border-top:1px solid #34303C}
+.menu .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.menu .wrap::-webkit-scrollbar{display:none}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font-size:15px;font-weight:500;color:#B5AEC0;border-bottom:2px solid transparent}
+.menu a[hidden]{display:none}
+.menu a[aria-current="true"]{color:var(--branco);border-bottom-color:var(--lilas)}
+.faixa{display:block;background:var(--lilas-claro);color:var(--tinta);font-size:15px;line-height:1.4;padding:12px 0;text-decoration:none;border-bottom:1px solid #DDD2F5}
+.faixa[hidden]{display:none}
+.faixa .wrap{display:flex;gap:10px;align-items:baseline}
+.faixa b{flex:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lilas-forte)}
+</style>
+<header class="capa" id="inicio">
+  <img src="img/clube.jpg" alt="Comunidade reunida em um evento do Nexus Club" width="1000" height="583">
+  <div class="wrap barra-topo"><img src="img/logo.png" alt="Rafael Albergaria" width="240" height="232"><span id="atualizado"></span></div>
+  <div class="wrap capa-txt">
+    <small>Comunidade do Nutri Rafa</small>
+    <h1>Nexus Club</h1>
+    <p>Agenda, avisos e materiais da comunidade num lugar só.</p>
+  </div>
+</header>
+<nav class="menu" aria-label="Seções">
+  <div class="wrap">
+    <a href="#inicio">Início</a>
+    <a href="#destaque" aria-current="true">Destaque</a>
+    <a href="#materiais">Materiais</a>
+    <a href="#mentorias">Mentorias</a>
+    <a href="#agenda">Avisos e datas</a>
+    <a href="#encontros">Encontros</a>
+  </div>
+</nav>
+<a class="faixa" id="faixa" href="#agenda" hidden><span class="wrap"><b>Aviso</b><span id="faixa-txt"></span></span></a>
+
+<style>
+.dest{display:grid;grid-template-columns:118px 1fr;gap:16px;background:var(--tinta);color:var(--branco);border-radius:16px;padding:14px;align-items:center}
+.dest img{width:118px;height:118px;border-radius:12px;object-fit:cover}
+.dest small{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilas-medio)}
+.dest h3{font-size:19px;font-weight:700;margin:2px 0 4px}
+.dest p{font-size:15px;color:#E3DDEA}
+.prog{grid-column:1/-1}
+.barra{height:4px;border-radius:999px;background:#3A3643;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--lilas);transition:width .6s ease}
+.linha-prog{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#E3DDEA;margin-top:8px}
+.dest-pe{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-top:1px solid #34303C;padding-top:14px}
+.dest-pe p{flex:1 1 200px;font-size:15px}
+.dest-pe p b{color:var(--branco);font-weight:600}
+.btn{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:var(--lilas-forte);color:var(--branco);font-size:15px;font-weight:600;text-decoration:none}
+.btn.sec{background:transparent;border:1px solid #4A4555}
+</style>
+<section id="destaque">
+  <div class="wrap">
+    <div class="cab"><h2>Em destaque</h2><span id="ag-rotulo">Inscrições abertas</span></div>
+    <div class="dest">
+      <img src="img/virada.jpg" alt="Operação Virada" width="640" height="640">
+      <div>
+        <small>Desafio · 14 dias</small>
+        <h3>Operação Virada</h3>
+        <p>04 a 17 de janeiro. Plano alimentar, grupo de suporte e ranking valendo um Garmin.</p>
+      </div>
+      <div class="prog">
+        <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+        <div class="linha-prog"><span id="ag-esq">Começa em 04/01</span><span id="ag-dir">Resultado em 19/01</span></div>
+      </div>
+      <div class="dest-pe">
+        <p><b>Paciente ativo paga R$ 39</b> pelo link fixado no grupo da comunidade.</p>
+        <a class="btn" href="https://operacaovirada.tiiny.site/">Como funciona o desafio</a>
+        <a class="btn sec" href="https://operacaovirada.tiiny.site/#regulamento">Ler o regulamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.passos{list-style:none;margin:0;padding:0;counter-reset:p;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.passos li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--linha);font-size:16px}
+.passos li:first-child{border-top:0}
+.passos li::before{content:counter(p);width:34px;height:34px;border-radius:50%;background:var(--lilas-claro);color:var(--lilas-forte);font-weight:700;display:grid;place-items:center}
+.dobra.novo{margin:0;background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:0 16px}
+.dobra.novo summary{justify-content:space-between;min-height:52px;color:var(--tinta)}
+.dobra.novo .passos{border:0;border-top:1px solid var(--linha);border-radius:0;margin:0 -16px}
+.passos b{font-weight:600}
+.passos .passo-link{display:block;text-decoration:none;color:var(--tinta)}
+.passos .passo-link b{color:var(--lilas-forte);text-decoration:underline}
+.passos span{display:block;color:#57525E;font-size:14.5px}
+</style>
+<section id="comece" style="padding-top:14px;padding-bottom:0">
+  <div class="wrap">
+    <details class="dobra novo">
+      <summary>Chegou agora? Comece por aqui</summary>
+      <ol class="passos">
+        <li><a class="passo-link" href="https://drive.google.com/file/d/1BW_I-MVPzkt3aChlw0en_KYR_M-nc0FW/view"><b>Leia os Nossos Combinados</b><span>Como funciona o seu acompanhamento. Toque para abrir.</span></a></li>
+        <li><div><b>Entre no grupo da comunidade</b><span>Peça no seu grupo individual que a equipe te adiciona.</span></div></li>
+        <li><div><b>Adicione esta página à tela inicial do celular</b><span>Agenda, avisos e materiais ficam sempre a um toque.</span></div></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<style>
+.vitrine{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;list-style:none;margin:0;padding:0}
+@media (min-width:620px){.vitrine{grid-template-columns:repeat(4,1fr)}}
+.vitrine a{display:block;text-decoration:none;color:var(--tinta)}
+.quadro{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 10px 22px -12px rgba(28,26,33,.45);background:var(--branco)}
+.vitrine img{width:100%;height:auto;aspect-ratio:5/7;object-fit:cover}
+.tarja{display:flex;justify-content:space-between;gap:8px;background:var(--tinta);color:var(--lilas-medio);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px}
+.tarja span:last-child{color:#B5AEC0;letter-spacing:0;text-transform:none;font-weight:500}
+.vitrine b{display:block;font-size:16px;font-weight:600;line-height:1.3;margin-top:10px}
+.vitrine small{display:block;font-size:14px;color:#57525E;margin-top:2px}
+.nota{font-size:14px;color:#57525E;margin-top:16px}
+.setas{display:flex;gap:6px}
+.setas button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:var(--branco);font-size:20px;line-height:1;cursor:pointer;color:var(--tinta)}
+.vitrine.estante{display:flex;gap:14px;margin:0 -18px;padding:16px calc(50% - min(29vw,118px)) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:900px}
+.vitrine.estante::-webkit-scrollbar{display:none}
+.vitrine.estante li{flex:0 0 min(58vw,236px);min-width:0;scroll-snap-align:center;transition:transform .2s ease-out,opacity .2s ease-out;transform-origin:50% 60%;will-change:transform}
+.vitrine.estante .quadro{transition:transform .25s ease,box-shadow .25s ease}
+.vitrine.estante a:hover .quadro,.vitrine.estante a:focus-visible .quadro{transform:translateY(-10px) rotate(-1.6deg);box-shadow:0 26px 34px -16px rgba(28,26,33,.55)}
+.vitrine.estante a:active .quadro{transform:translateY(-3px) scale(.98)}
+@media (min-width:700px){.vitrine.estante{padding-left:18px;padding-right:18px}.vitrine.estante li{flex:0 0 calc(25% - 11px)}.vitrine.estante.reta li{flex:0 0 calc(25% - 9px)}}
+.especial{background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.faixa-f{position:relative;color:var(--branco);background:#3A1512}
+.faixa-f img{width:100%;height:150px;object-fit:cover;object-position:50% 45%}
+.faixa-f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,12,10,.15),rgba(40,12,10,.86))}
+.faixa-f div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.faixa-f small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#F3D9C9}
+.faixa-f b{display:block;font-size:22px;font-weight:700;line-height:1.15;margin-top:2px}
+.faixa-f span{display:block;font-size:14.5px;color:#F6E9E2;margin-top:2px}
+.vitrine.estante.reta{padding:14px 18px 20px;scroll-padding-left:18px;perspective:none;gap:12px}
+.vitrine.estante.reta li{flex:0 0 min(44vw,190px);scroll-snap-align:start;transform:none!important;opacity:1!important}
+.vitrine.estante.reta a:hover .quadro,.vitrine.estante.reta a:focus-visible .quadro{transform:translateY(-8px)}
+.vitrine.estante.reta .tarja{font-size:11px;white-space:nowrap;padding:8px 10px}
+.vitrine.estante.reta .cf-leg{min-height:2.9em}
+.cab-f{margin:14px 0 0}
+.cab-f span{font-size:14px;color:#57525E}
+.cf{position:relative;display:block;aspect-ratio:5/7;background:#3A1512 url(img/xadrez.jpg) center/cover}
+.vitrine .cf-foto{position:absolute;z-index:1;left:50%;top:9%;width:70%;height:auto;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:3px solid #F4E9DC;object-fit:cover;box-shadow:0 10px 18px -8px rgba(0,0,0,.6)}
+.cf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,12,10,0) 0%,rgba(40,12,10,.25) 48%,rgba(40,12,10,.9) 80%)}
+.cf-txt{position:absolute;left:12px;right:12px;bottom:14px;z-index:1;color:var(--branco)}
+.cf-txt small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F3D9C9;margin:0}
+.vitrine .cf-txt b{font-size:15px;letter-spacing:-.01em;overflow-wrap:anywhere;font-weight:700;line-height:1.12;margin-top:6px;color:var(--branco)}
+.vitrine .cf-leg{margin-top:10px;font-size:14.5px}
+.prat{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilas-forte);margin:22px 0 12px}
+.cab+.prat{margin-top:0}
+.vitrine.fila{display:flex;gap:14px;list-style:none;margin:0 -18px;padding:0 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;scrollbar-width:none}
+.vitrine.fila::-webkit-scrollbar{display:none}
+.vitrine.fila li{flex:0 0 42%;max-width:190px;min-width:0;scroll-snap-align:start}
+.vitrine.fila img{aspect-ratio:9/16}
+</style>
+<section id="materiais">
+  <div class="wrap">
+    <div class="cab"><h2>Seus materiais</h2><div class="setas"><button type="button" data-ant aria-label="Guia anterior">‹</button><button type="button" data-prox aria-label="Próximo guia">›</button></div></div>
+    <h3 class="prat">Essenciais do acompanhamento</h3>
+    <ul class="vitrine estante reta" tabindex="0" aria-label="Guias essenciais, deslize para o lado">
+      <li><a href="https://drive.google.com/file/d/1BW_I-MVPzkt3aChlw0en_KYR_M-nc0FW/view"><span class="quadro"><img src="img/capa-combinados.jpg" alt="Capa do guia Nossos Combinados" width="496" height="702" loading="lazy"><span class="tarja"><span>Guia 01</span><span>PDF · 0,7 MB</span></span></span><b>Nossos Combinados</b><small>Comece por aqui</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1gN12t9bbBcma-c84tk6dAT0j3Uf9qno_/view"><span class="quadro"><img src="img/capa-substituicoes.jpg" alt="Capa do guia de substituições alimentares" width="497" height="702" loading="lazy"><span class="tarja"><span>Guia 02</span><span>PDF · 5 MB</span></span></span><b>Posso trocar?</b><small>Faltou um alimento do plano</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1MiSq0kSJdcEaNJaTgBSOe7EDXTOZ13Ul/view"><span class="quadro"><img src="img/capa-refeicao-livre.jpg" alt="Capa do guia de refeição livre" width="497" height="702" loading="lazy"><span class="tarja"><span>Guia 03</span><span>PDF · 1,4 MB</span></span></span><b>Refeição livre</b><small>Para ler antes do fim de semana</small></a></li>
+      <li><a href="https://drive.google.com/file/d/10IHYgQ7yhmKb_pCeQnktiaVRKJ5Fjvg4/view"><span class="quadro"><img src="img/capa-praia.jpg" alt="Capa do guia Boas escolhas na praia" width="497" height="703" loading="lazy"><span class="tarja"><span>Guia 04</span><span>PDF · 4 MB</span></span></span><b>Boas escolhas na praia</b><small>Para levar no celular</small></a></li>
+    </ul>
+    <div id="festas" data-ate="2027-01-31">
+      <h3 class="prat">Especial de Festas 2026</h3>
+      <div class="especial">
+        <div class="faixa-f"><img src="img/festas.jpg" alt="" width="837" height="438" loading="lazy"><div><small>Edição de fim de ano</small><b>Guia de Festas e Férias</b><span>5 guias para dezembro e janeiro</span></div></div>
+      </div>
+      <div class="cab cab-f"><span>Deslize para ver os 5 guias</span><div class="setas"><button type="button" data-ant aria-label="Guia de festas anterior">‹</button><button type="button" data-prox aria-label="Próximo guia de festas">›</button></div></div>
+      <ul class="vitrine estante reta" tabindex="0" aria-label="Guias de festas, deslize para o lado">
+        <li><a href="https://drive.google.com/file/d/1PWaXKbszG5RkzgwKqncBD2S0-sI9eSXn/view"><span class="quadro"><span class="cf"><img class="cf-foto" src="img/f1.jpg" alt="" width="360" height="360" loading="lazy"><span class="cf-txt"><small>Guia 1 de 5</small><b>Confraternizações de dezembro</b></span></span><span class="tarja"><span>16 páginas</span><span>PDF · 5 MB</span></span></span><small class="cf-leg">Como organizar o mês</small></a></li>
+        <li><a href="https://drive.google.com/file/d/11TaDBvZYMoyFt59Yi7-0ZGVt0-RprtZQ/view"><span class="quadro"><span class="cf"><img class="cf-foto" src="img/f2.jpg" alt="" width="360" height="360" loading="lazy"><span class="cf-txt"><small>Guia 2 de 5</small><b>Natal e Réveillon</b></span></span><span class="tarja"><span>Guia 2</span><span>PDF · 14 MB</span></span></span><small class="cf-leg">Para as ceias. Abra no Wi-Fi</small></a></li>
+        <li><a href="https://drive.google.com/file/d/1tUiwhLcmmBp3HjDMWLgc8_lkz1aLLJff/view"><span class="quadro"><span class="cf"><img class="cf-foto" src="img/f3.jpg" alt="" width="360" height="360" loading="lazy"><span class="cf-txt"><small>Guia 3 de 5</small><b>Receitas de fim de ano</b></span></span><span class="tarja"><span>27 páginas</span><span>PDF · 9 MB</span></span></span><small class="cf-leg">Para a sua mesa</small></a></li>
+        <li><a href="https://drive.google.com/file/d/1oUG4FmkQn69bvHXLHgHW-gods34bMfY8/view"><span class="quadro"><span class="cf"><img class="cf-foto" src="img/f4.jpg" alt="" width="360" height="360" loading="lazy"><span class="cf-txt"><small>Guia 4 de 5</small><b>O dia seguinte</b></span></span><span class="tarja"><span>11 páginas</span><span>PDF · 4 MB</span></span></span><small class="cf-leg">Inchaço e estômago pesado</small></a></li>
+        <li><a href="https://drive.google.com/file/d/1Ny0-Z92zCbBdFuzCUTv3uHhgu8GOP8sN/view"><span class="quadro"><span class="cf"><img class="cf-foto" src="img/f5.jpg" alt="" width="360" height="360" loading="lazy"><span class="cf-txt"><small>Guia 5 de 5</small><b>Réveillon e férias</b></span></span><span class="tarja"><span>11 páginas</span><span>PDF · 5 MB</span></span></span><small class="cf-leg">Hotel, praia e estrada</small></a></li>
+      </ul>
+    </div>
+    <p class="nota">Os guias abrem no Google Drive. O de suplementação é enviado pela equipe só para quem tem suplementação prescrita.</p>
+  </div>
+</section>
+
+<style>
+.aulas{display:grid;gap:18px 14px;list-style:none;margin:0;padding:0}
+@media (min-width:620px){.aulas{grid-template-columns:repeat(2,1fr)}}
+.aulas a{display:block;text-decoration:none;color:var(--tinta)}
+.tela{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--tinta);color:var(--branco);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;box-shadow:0 10px 22px -12px rgba(28,26,33,.45)}
+.tela::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(140,111,214,.55),rgba(140,111,214,0) 70%)}
+.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tela small{position:relative;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lilas-medio)}
+.tela b{position:relative;font-size:20px;font-weight:700;line-height:1.15;margin-top:4px;max-width:18ch;text-wrap:balance}
+.tela .play{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--branco);display:grid;place-items:center}
+.tela .play::after{content:"";margin-left:3px;border-left:13px solid var(--tinta);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.tela.com-capa small,.tela.com-capa b{display:none}
+.aulas .leg{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--cinza);margin-top:8px}
+.aulas .leg span:first-child{color:var(--tinta);font-weight:600}
+.aulas .extra{font-size:15px;color:#3D3944;margin:8px 0 0;padding-left:18px;display:grid;gap:3px}
+.aulas .mat{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.temas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.temas:empty{display:none}
+.temas button{border:1px solid var(--linha);background:var(--branco);color:var(--tinta);border-radius:10px;min-height:44px;padding:0 14px;font-size:13.5px;font-weight:500;cursor:pointer}
+.temas button[aria-pressed="true"]{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
+.aulas .embreve{border:1px dashed #BDB3A3;border-radius:12px;padding:22px 18px;color:#57525E;font-size:15.5px;text-align:center}
+</style>
+<section id="mentorias">
+  <div class="wrap">
+    <div class="cab"><h2>Mentorias gravadas</h2><span id="qt-aulas"></span></div>
+    <div class="temas" id="temas" role="group" aria-label="Filtrar por tema"></div>
+    <ul class="aulas" id="lista-aulas"></ul>
+  </div>
+</section>
+
+<style>
+.linhas{list-style:none;margin:0;padding:0;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.linhas li{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--linha)}
+.linhas li:first-child{border-top:0}
+.linhas .q{font-size:13px;font-weight:600;line-height:1.25;color:var(--lilas-forte)}
+.linhas .q b{display:block;font-size:20px;font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums;line-height:1.1}
+.linhas h3{font-size:16px;font-weight:600;line-height:1.3;display:flex;align-items:center;gap:8px}
+.linhas p{font-size:14.5px;color:#57525E;margin-top:1px}
+.linhas li.passado{opacity:.5}
+.linhas li.vazio{display:block;text-align:center;color:var(--cinza);font-size:13.5px}
+.status{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap;color:var(--cinza);border:1px dashed var(--cinza)}
+</style>
+
+<style>
+.dobra{margin-top:10px}
+.dobra summary{cursor:pointer;font-weight:600;font-size:15.5px;color:var(--lilas-forte);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.dobra summary::-webkit-details-marker{display:none}
+.dobra summary::after{content:"+";font-size:18px;line-height:1}
+.dobra[open] summary::after{content:"−"}
+.cab-agenda{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}
+.cab-agenda h3{font-size:17px;font-weight:700;text-transform:capitalize}
+.nav-mes{display:flex;gap:6px}
+.nav-mes button{width:44px;height:44px;border-radius:10px;border:1px solid var(--linha);background:var(--branco);font-size:18px;cursor:pointer;color:var(--tinta)}
+.nav-mes button:disabled{opacity:.35;cursor:default}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filtros button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);background:var(--branco);color:var(--tinta);border-radius:10px;min-height:44px;padding:0 14px;font-size:13.5px;font-weight:500;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
+.grade .sem{font-size:11px;font-weight:600;color:var(--cinza);text-align:center;padding:4px 0}
+.dia{aspect-ratio:1/1;border-radius:8px;background:var(--branco);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;min-width:0}
+.dia.vazio{background:transparent}
+.dia.faixa{background:var(--lilas-claro)}
+.dia.hoje{outline:2px solid var(--tinta)}
+.dia .pts{display:flex;gap:3px;height:8px}
+.legenda{font-size:12.5px;color:var(--cinza);margin-top:12px}
+</style>
+<section id="agenda">
+  <div class="wrap">
+    <div class="cab"><h2>Avisos e datas</h2></div>
+    <ul class="linhas" id="proximos"></ul>
+    <details class="dobra">
+      <summary>Ver o mês inteiro</summary>
+      <div class="cab-agenda">
+        <h3 id="mes">Dezembro 2026</h3>
+        <div class="nav-mes">
+          <button type="button" id="ant" aria-label="Mês anterior">‹</button>
+          <button type="button" id="prox" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por tipo">
+        <button type="button" data-f="todos" aria-pressed="true">Tudo</button>
+        <button type="button" data-f="desafio" aria-pressed="false"><span class="selo desafio"></span>Desafios</button>
+        <button type="button" data-f="encontro" aria-pressed="false"><span class="selo encontro"></span>Encontros</button>
+        <button type="button" data-f="mentoria" aria-pressed="false"><span class="selo mentoria"></span>Mentorias</button>
+        <button type="button" data-f="aviso" aria-pressed="false"><span class="selo aviso"></span>Equipe</button>
+      </div>
+      <div class="grade" id="grade" aria-hidden="true"></div>
+      <ul class="linhas" id="lista"></ul>
+    </details>
+    <p class="legenda" id="legenda" hidden>Item marcado como <span class="status">A confirmar</span> é previsão. O aviso oficial sai no grupo.</p>
+  </div>
+</section>
+
+<style>
+.capa-sec{position:relative;border-radius:14px;overflow:hidden;background:var(--tinta);color:var(--branco)}
+.capa-sec img{width:100%;height:190px;object-fit:cover;object-position:50% 40%}
+.capa-sec::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,33,.1) 0%,rgba(28,26,33,.9) 100%)}
+.capa-sec div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.capa-sec small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilas-medio)}
+.capa-sec h2{font-size:24px;font-weight:700;margin-top:2px}
+.capa-sec span{display:block;font-size:14.5px;color:#E3DDEA;margin-top:2px}
+.tipo{background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;margin-top:12px}
+.tipo>img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 35%}
+.tipo-txt{padding:16px}
+.tipo h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.tipo p{font-size:15.5px;color:#3D3944}
+.tipo .rolou{margin-top:14px}
+.tipo .rolou div{background:var(--creme);border:0}
+.rolou{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rolou div{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 10px;text-align:center}
+.rolou b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.rolou small{display:block;font-size:13.5px;color:#57525E;margin-top:2px}
+.txt{font-size:16px;color:#3D3944;margin-bottom:14px;max-width:56ch}
+</style>
+<section id="encontros">
+  <div class="wrap">
+    <div class="capa-sec">
+      <img src="img/evento-1.jpg" alt="Comunidade reunida na quadra em um evento do Nexus Club" width="1100" height="445" loading="lazy">
+      <div><small>Fora do celular</small><h2>Encontros presenciais</h2><span>Eventos e ativações da comunidade</span></div>
+    </div>
+    <div class="tipo">
+      <img src="img/evento-2.jpg" alt="Rafael Albergaria com participantes em frente ao painel do evento" width="1100" height="495" loading="lazy">
+      <div class="tipo-txt">
+        <h3>Eventos</h3>
+        <p>Os encontros grandes, com inscrição: treino junto, marcas parceiras e premiação.</p>
+        <div class="rolou">
+          <div><b>Arena Evo</b><small>Janeiro</small></div>
+          <div><b>Tantra Vitória</b><small>Março</small></div>
+          <div><b>Tarrafas</b><small>Setembro</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="tipo">
+      <div class="tipo-txt">
+        <h3>Ativações</h3>
+        <p>Os encontros menores da comunidade, no dia a dia. A próxima data entra aqui e no grupo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rodape{background:var(--tinta);color:var(--branco);padding:30px 0 40px;margin-top:34px}
+.rodape h2{font-size:18px;font-weight:600;margin-bottom:8px}
+.rodape p{color:#E3DDEA;max-width:52ch;font-size:16px}
+.rodape a{color:var(--lilas-medio);font-weight:500}
+.rodape small{display:block;margin-top:20px;color:#B5AEC0;font-size:13px}
+.rodape .topo-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+</style>
+<footer class="rodape">
+  <div class="wrap">
+    <h2>Não achou o que procurava?</h2>
+    <p>Chama a equipe no seu grupo individual de atendimento. Ainda não está no grupo da comunidade? Peça por lá que a equipe te adiciona.</p>
+    <p style="margin-top:10px"><a href="https://www.instagram.com/nutri.rafaelalbergaria/">Instagram @nutri.rafaelalbergaria</a></p>
+    <p><a class="topo-link" href="#inicio">Voltar ao início da página</a></p>
+    <small>Nexus Club · Comunidade do Nutri Rafa</small>
+  </div>
+</footer>
+
+<script>
+// ===== PARA ATUALIZAR A PÁGINA, EDITE SÓ ESTAS DUAS LISTAS =====
+const ATUALIZADO = "2026-12-22";
+
+// FAIXA DO TOPO: mostra a frase do aviso que vence primeiro e some depois da data "ate". A lista de avisos e datas vem da AGENDA, logo abaixo.
+const AVISOS = [
+  {ate:"2026-12-27", num:"24 e 25", rot:"dezembro", titulo:"Equipe em folga", texto:"Mensagens desses dias são respondidas a partir de segunda, 28/12.", faixa:"Equipe em folga em 24 e 25/12. Voltamos na segunda, 28/12."},
+  {ate:"2026-12-30", num:"30/12", rot:"último dia", titulo:"Operação Virada: inscrição", texto:"Para pagar R$ 39, use o link fixado no grupo.", faixa:"Operação Virada: as inscrições fecham em 30/12."},
+  {ate:"2027-01-03", num:"31 e 01", rot:"virada", titulo:"Equipe em folga", texto:"Mensagens desses dias são respondidas a partir de segunda, 04/01.", faixa:"Equipe em folga em 31/12 e 01/01. Voltamos na segunda, 04/01."}
+];
+
+// MENTORIAS GRAVADAS: uma linha por gravação, a mais recente primeiro.
+// Obrigatórios: n, titulo (a dúvida que a aula resolve), com, data, link.
+// Opcionais: tema (vira filtro quando passar de 6 gravações), dur ("48 min"), resumo (até 3 frases), material (link do PDF de apoio), capa ("img/mentoria-01.jpg", em 16:9).
+// Exemplo: {n:1, titulo:"Como montar o prato no fim de semana", tema:"Rotina", com:"Rafael Albergaria", data:"2026-11-12", dur:"48 min", resumo:["Ponto 1","Ponto 2"], material:"https://drive.google.com/file/d/.../view", link:"https://..."}
+const MENTORIAS = [
+];
+
+// AGENDA. tipo: "desafio" | "encontro" | "mentoria" | "aviso" · fim: opcional · previsto:true marca "A confirmar"
+const EVENTOS = [
+  {ini:"2026-12-01", fim:"2026-12-21", tipo:"desafio", titulo:"Operação Natal", info:"Desafio de 21 dias no GymRats."},
+  {ini:"2026-12-24", fim:"2026-12-25", tipo:"aviso",   titulo:"Equipe em folga de Natal", info:"Mensagens desses dias são respondidas a partir de segunda, 28/12."},
+  {ini:"2026-12-30", tipo:"desafio", titulo:"Operação Virada: último dia de inscrição", info:"Para pagar R$ 39, use o link fixado no grupo."},
+  {ini:"2026-12-31", fim:"2027-01-01", tipo:"aviso",   titulo:"Equipe em folga de Ano Novo", info:"Mensagens desses dias são respondidas a partir de segunda, 04/01."},
+  {ini:"2027-01-04", fim:"2027-01-17", tipo:"desafio", titulo:"Operação Virada", info:"Desafio de 14 dias no GymRats."},
+  {ini:"2027-01-19", tipo:"desafio", titulo:"Resultado da Operação Virada", info:"Ranking final e premiação."}
+];
+// ================================================================
+
+const MESES = [[2026,11],[2027,0],[2027,1],[2027,2]];
+const NOME_MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const ABREV = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const SEM = ["D","S","T","Q","Q","S","S"];
+const d = s => { const [a,m,x] = s.split("-").map(Number); return new Date(a, m-1, x); };
+const dm = t => String(t.getDate()).padStart(2,"0") + "/" + String(t.getMonth()+1).padStart(2,"0");
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+EVENTOS.forEach(e => { e.di = d(e.ini); e.df = e.fim ? d(e.fim) : e.di; });
+function el(tag, cls, txt){ const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+function linhaBase(num, rot, titulo, texto, tipo, previsto){
+  const li = el("li"), q = el("div","q"), corpo = el("div"), h = el("h3");
+  q.appendChild(el("b", null, num)); q.appendChild(document.createTextNode(rot));
+  if (tipo) h.appendChild(el("span","selo " + tipo));
+  h.appendChild(el("span", null, titulo));
+  if (previsto) h.appendChild(el("span","status","A confirmar"));
+  corpo.appendChild(h); corpo.appendChild(el("p", null, texto));
+  li.appendChild(q); li.appendChild(corpo); return li;
+}
+function vazio(ul, txt){ ul.appendChild(el("li","vazio",txt)); }
+
+document.getElementById("atualizado").textContent = "Atualizado em " + dm(d(ATUALIZADO));
+
+// Avisos
+(function(){
+  const ativos = AVISOS.filter(a => d(a.ate) >= hoje && a.faixa).sort((a,b) => d(a.ate) - d(b.ate));
+  if (ativos.length){ document.getElementById("faixa-txt").textContent = ativos[0].faixa; document.getElementById("faixa").hidden = false; }
+})();
+
+// Mentorias gravadas
+(function(){
+  const ul = document.getElementById("lista-aulas"), qt = document.getElementById("qt-aulas"), cx = document.getElementById("temas");
+  if (!MENTORIAS.length){ document.getElementById("mentorias").hidden = true; const lk = document.querySelector('.menu a[href="#mentorias"]'); if (lk) lk.hidden = true; return; }
+  qt.textContent = MENTORIAS.length + (MENTORIAS.length === 1 ? " gravação" : " gravações");
+  let tema = "Todas";
+  function listar(){
+    ul.textContent = "";
+    MENTORIAS.filter(m => tema === "Todas" || m.tema === tema).forEach(m => {
+      const li = el("li"), a = el("a"), tela = el("div","tela" + (m.capa ? " com-capa" : ""));
+      a.href = m.link;
+      if (m.capa){ const im = el("img"); im.src = m.capa; im.alt = ""; im.loading = "lazy"; tela.appendChild(im); }
+      tela.appendChild(el("small", null, "Mentoria " + String(m.n).padStart(2,"0") + (m.tema ? " · " + m.tema : "")));
+      tela.appendChild(el("b", null, m.titulo));
+      tela.appendChild(el("span","play"));
+      const leg = el("div","leg");
+      leg.appendChild(el("span", null, m.capa ? m.titulo : "Com " + m.com));
+      leg.appendChild(el("span", null, dm(d(m.data)) + (m.dur ? " · " + m.dur : "")));
+      a.appendChild(tela); a.appendChild(leg); li.appendChild(a);
+      if (m.resumo && m.resumo.length){ const r = el("ul","extra"); m.resumo.forEach(t => r.appendChild(el("li", null, t))); li.appendChild(r); }
+      if (m.material){ const mt = el("a","mat","Material de apoio (PDF)"); mt.href = m.material; li.appendChild(mt); }
+      ul.appendChild(li);
+    });
+  }
+  const temas = [...new Set(MENTORIAS.map(m => m.tema).filter(Boolean))];
+  if (MENTORIAS.length > 6 && temas.length > 1) ["Todas", ...temas].forEach(t => {
+    const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", String(t === tema));
+    b.addEventListener("click", () => { tema = t; cx.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); listar(); });
+    cx.appendChild(b);
+  });
+  listar();
+})();
+
+// Destaque: Operação Virada
+(function(){
+  const ini = new Date(2027,0,4), total = 14, insc = new Date(2026,11,30), res = new Date(2027,0,19);
+  const dia = Math.floor((hoje - ini) / 864e5) + 1;
+  const barra = document.getElementById("barra"), esq = document.getElementById("ag-esq"), dir = document.getElementById("ag-dir"), rot = document.getElementById("ag-rotulo");
+  if (dia < 1){
+    const faltam = Math.round((ini - hoje) / 864e5);
+    rot.textContent = hoje <= insc ? "Inscrições abertas" : "Vem aí";
+    esq.textContent = "Começa em " + faltam + (faltam === 1 ? " dia" : " dias");
+    dir.textContent = hoje <= insc ? "Inscrições até 30/12" : "Inscrições encerradas";
+  } else if (dia <= total){
+    rot.textContent = "Acontecendo agora";
+    barra.style.width = (dia / total * 100) + "%";
+    esq.textContent = "Dia " + dia + " de " + total;
+    dir.textContent = dia === total ? "Encerra hoje" : "Faltam " + (total - dia) + " dias";
+  } else {
+    barra.style.width = "100%"; rot.textContent = "Encerrado";
+    esq.textContent = "14 dias concluídos";
+    dir.textContent = hoje < res ? "Resultado em 19/01" : "Próximo desafio: aviso no grupo";
+  }
+})();
+
+// Agenda
+function linhaEv(e, mostra){
+  let info = e.info, num = String(mostra.getDate()).padStart(2,"0"), rot = ABREV[mostra.getMonth()];
+  const curto = e.fim && (e.df - e.di) === 864e5 && mostra.getTime() === e.di.getTime();
+  if (curto){ num = num + " e " + String(e.df.getDate()).padStart(2,"0"); if (e.df.getMonth() !== e.di.getMonth()) rot = rot + "/" + ABREV[e.df.getMonth()]; }
+  else if (e.fim) info = "De " + dm(e.di) + " a " + dm(e.df) + ". " + info;
+  const li = linhaBase(num, rot, e.titulo, info, e.tipo, e.previsto);
+  if (e.df < hoje) li.classList.add("passado");
+  return li;
+}
+(function(){
+  const ul = document.getElementById("proximos");
+  const prox = EVENTOS.filter(e => e.df >= hoje).sort((a,b) => a.di - b.di);
+  if (!prox.length) vazio(ul, "Nada com data fechada por enquanto. Quando fechar, aparece aqui e no grupo.");
+  prox.forEach(e => ul.appendChild(linhaEv(e, e.di)));
+  document.getElementById("legenda").hidden = !EVENTOS.some(e => e.previsto);
+})();
+
+let filtro = "todos";
+let idx = MESES.findIndex(([a,m]) => a === hoje.getFullYear() && m === hoje.getMonth());
+if (idx < 0) idx = hoje < new Date(2026,11,1) ? 0 : MESES.length - 1;
+function desenhar(){
+  const [ano, mes] = MESES[idx];
+  const ini = new Date(ano, mes, 1), fim = new Date(ano, mes + 1, 0);
+  document.getElementById("mes").textContent = NOME_MES[mes] + " " + ano;
+  document.getElementById("ant").disabled = idx === 0;
+  document.getElementById("prox").disabled = idx === MESES.length - 1;
+  const doMes = EVENTOS.filter(e => (filtro === "todos" || e.tipo === filtro) && e.di <= fim && e.df >= ini);
+  const grade = document.getElementById("grade"); grade.textContent = "";
+  SEM.forEach(s => grade.appendChild(el("div","sem",s)));
+  for (let i = 0; i < ini.getDay(); i++) grade.appendChild(el("div","dia vazio"));
+  for (let n = 1; n <= fim.getDate(); n++){
+    const dt = new Date(ano, mes, n), c = el("div","dia");
+    c.appendChild(el("span", null, n));
+    const pts = el("span","pts"), vistos = new Set();
+    doMes.forEach(e => {
+      if (e.di.getTime() === dt.getTime() && !vistos.has(e.tipo)){ vistos.add(e.tipo); pts.appendChild(el("i","selo " + e.tipo)); }
+      if (e.fim && e.tipo === "desafio" && dt >= e.di && dt <= e.df) c.classList.add("faixa");
+    });
+    c.appendChild(pts);
+    if (dt.getTime() === hoje.getTime()) c.classList.add("hoje");
+    grade.appendChild(c);
+  }
+  const lista = document.getElementById("lista"); lista.textContent = "";
+  if (!doMes.length) return vazio(lista, "Nada com data fechada neste mês ainda.");
+  doMes.sort((a,b) => a.di - b.di).forEach(e => lista.appendChild(linhaEv(e, e.di < ini ? ini : e.di)));
+}
+document.getElementById("ant").addEventListener("click", () => { if (idx > 0){ idx--; desenhar(); } });
+document.getElementById("prox").addEventListener("click", () => { if (idx < MESES.length - 1){ idx++; desenhar(); } });
+document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  desenhar();
+}));
+desenhar();
+
+// Estantes de materiais: efeito de carrossel (vale para todas)
+document.querySelectorAll(".estante").forEach(est => {
+  const itens = [...est.children];
+  const cab = est.previousElementSibling && est.previousElementSibling.classList.contains("cab") ? est.previousElementSibling : est.parentElement.querySelector(".cab");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function pintar(){
+    if (calmo || est.classList.contains("reta") || est.scrollWidth <= est.clientWidth + 4){ itens.forEach(li => { li.style.transform = ""; li.style.opacity = ""; }); return; }
+    const meio = est.getBoundingClientRect().left + est.clientWidth / 2;
+    itens.forEach(li => {
+      const r = li.getBoundingClientRect();
+      const dist = Math.max(-1, Math.min(1, (r.left + r.width / 2 - meio) / r.width));
+      li.style.transform = "rotateY(" + (dist * -22).toFixed(1) + "deg) scale(" + (1 - Math.abs(dist) * 0.14).toFixed(3) + ")";
+      li.style.opacity = (1 - Math.abs(dist) * 0.35).toFixed(2);
+    });
+  }
+  let pend = false;
+  est.addEventListener("scroll", () => { if (!pend){ pend = true; requestAnimationFrame(() => { pend = false; pintar(); }); } }, {passive:true});
+  addEventListener("resize", pintar);
+  function andar(n){
+    const meio = est.classList.contains("reta") ? est.getBoundingClientRect().left + 18 + itens[0].getBoundingClientRect().width / 2 : est.getBoundingClientRect().left + est.clientWidth / 2;
+    let atual = 0, menor = 1e9;
+    itens.forEach((li, i) => { const r = li.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - meio); if (dd < menor){ menor = dd; atual = i; } });
+    const alvo = itens[Math.max(0, Math.min(itens.length - 1, atual + n))];
+    alvo.scrollIntoView({behavior: calmo ? "auto" : "smooth", inline: est.classList.contains("reta") ? "start" : "center", block:"nearest"});
+  }
+  if (cab){
+    const a = cab.querySelector("[data-ant]"), p = cab.querySelector("[data-prox]");
+    if (a) a.addEventListener("click", () => andar(-1));
+    if (p) p.addEventListener("click", () => andar(1));
+  }
+  est.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ e.preventDefault(); andar(1); } if (e.key === "ArrowLeft"){ e.preventDefault(); andar(-1); } });
+  pintar();
+});
+
+// Especial de Festas: sai sozinho depois da data
+(function(){ const f = document.getElementById("festas"); if (f && d(f.dataset.ate) < hoje) f.hidden = true; })();
+
+// Menu: marca a seção atual
+(function(){
+  const links = [...document.querySelectorAll(".menu a")];
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(l => l.setAttribute("aria-current", String(l.hash === "#" + x.target.id))); }), {rootMargin:"-30% 0px -60% 0px"});
+  links.forEach(l => { const sec = document.querySelector(l.hash); if (sec) io.observe(sec); });
+})();
+</script>
+</body>
+</html>
